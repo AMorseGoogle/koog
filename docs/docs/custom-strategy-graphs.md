@@ -32,8 +32,9 @@ For details, see [Predefined nodes and components](nodes-and-components.md) and 
 
 ### Edges
 
-Edges connect nodes and define the flow of operation in the strategy graph.
-An edge is created using the `edge` function and the `forwardTo` infix function:
+Edges connect nodes and define the flow of operation in the strategy graph. 
+An edge can be created using the `edge` function and the `forwardTo` infix function, or for simple linear sequences, by using the `then` infix function. For more information about `then`, see [Sequential edges](#sequential-edges).
+The following example shows how to create an edge using the `edge` function:
 
 === "Kotlin"
 
@@ -76,6 +77,31 @@ An edge is created using the `edge` function and the `forwardTo` infix function:
     strategy.edge(sourceNode, targetNode);
     ```
     <!--- KNIT exampleCustomStrategyGraphsJava01.java -->
+
+#### Sequential edges
+
+For linear workflows where nodes follow each other unconditionally, without transformations or branches, you can use the `then` infix function as a more concise alternative to multiple `edge` declarations:
+
+```kotlin
+firstNode then secondNode then thirdNode
+```
+
+For example:
+
+```kotlin
+nodeStart then nodeReceiveInput then nodeSummarize then nodeFormatOutput then nodeFinish
+```
+
+This is equivalent to writing:
+
+```kotlin
+edge(nodeStart forwardTo nodeReceiveInput)
+edge(nodeReceiveInput forwardTo nodeSummarize)
+edge(nodeSummarize forwardTo nodeFormatOutput)
+edge(nodeFormatOutput forwardTo nodeFinish)
+```
+
+The `then` syntax is available in Kotlin only. Use it when the flow between nodes is strictly linear and requires no conditions or transformations. For workflows that involve branching, conditions, or output transformation, use the `edge` function instead.
 
 #### Conditions
 
